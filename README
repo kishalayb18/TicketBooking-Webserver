@@ -1,0 +1,5 @@
+# Ticket Bokking Webserver
+
+- go run main.go
+- docker run --name ticketdb -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=ticketdb -p 5432:5432 -d postgres
+- psql -h localhost -U postgres -d ticketdb
