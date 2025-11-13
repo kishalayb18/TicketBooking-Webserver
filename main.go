@@ -1,20 +1,29 @@
 package main
 
 import (
-	db "TICKETBOOKING-WEBSERVER/database"
-	handlers "TICKETBOOKING-WEBSERVER/handlers"
+	"fmt"
 	"log"
 	"net/http"
+
+	"github.com/kishalayb18/TicketBooking-Webserver/config"
+	db "github.com/kishalayb18/TicketBooking-Webserver/database"
+	"github.com/kishalayb18/TicketBooking-Webserver/handlers"
+	_ "github.com/lib/pq"
 )
 
 func main() {
-	db.Init()
-	defer db.DB.Close()
+	cfg := config.Load()
+	database := db.Connect(cfg)
+	defer database.Close()
 
-	http.HandleFunc("/shows", handlers.GetShowsHandler)
+	// routes
+	http.HandleFunc("/shows", handlers.GetShowsHandler(database))
+	http.HandleFunc("/book", handlers.BookTicketHandler(database))
+	http.HandleFunc("/bookings", handlers.GetUserBookingsHandler(database))
+	http.HandleFunc("/cancel", handlers.CancelBookingHandler(database))
+	// http.HandleFunc("/payment", handlers.ProcessPaymentHandler(database))
 
-	log.Println("Server running on http://localhost:8080")
-	if err := http.ListenAndServe(":8080", nil); err != nil {
-		log.Fatal(err)
-	}
+	addr := fmt.Sprintf(":%s", cfg.ServerPort)
+	log.Printf("Server listening on %s\n", addr)
+	log.Fatal(http.ListenAndServe(addr, nil))
 }

@@ -35,3 +35,18 @@ SELECT * FROM shows;
 ## 3. Run the Server
 - go run main.go
 - curl http://localhost:8080/shows
+
+
+---
+
+
+| Method | Endpoint | Description | Handler Function | File |
+|--------|-----------|--------------|------------------|------|
+| **GET** | `/shows` | Fetch all available shows | `GetShowsHandler` | `handlers/shows.go` |
+| **POST** | `/book` | Book a ticket for a selected show | `BookTicketHandler` | `handlers/booking.go` |
+| **GET** | `/bookings` | Retrieve user's bookings | `GetUserBookingsHandler` | `handlers/booking.go` |
+| **POST** | `/cancel` | Cancel a booked ticket | `CancelBookingHandler` | `handlers/booking.go` |
+| **POST** | `/payment` | Simulate a payment for a booking | `ProcessPayment` | `handlers/payment.go` |
+
+--- 
+
