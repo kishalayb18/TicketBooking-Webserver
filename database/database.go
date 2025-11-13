@@ -1,26 +1,24 @@
-package database
+package db
 
 import (
 	"database/sql"
+	"fmt"
 	"log"
 
-	_ "github.com/lib/pq"
+	"github.com/kishalayb18/TicketBooking-Webserver/config"
 )
 
-var DB *sql.DB
+func Connect(cfg config.Config) *sql.DB {
+	connStr := fmt.Sprintf("postgres://%s:%s@%s:%s/%s?sslmode=disable",
+		cfg.DBUser, cfg.DBPass, cfg.DBHost, cfg.DBPort, cfg.DBName)
 
-func Init() {
-	connStr := "postgres://postgres:postgres@localhost:5432/ticketdb?sslmode=disable"
-
-	var err error
-	DB, err = sql.Open("postgres", connStr)
+	db, err := sql.Open("postgres", connStr)
 	if err != nil {
-		log.Fatal("Failed to connect to DB:", err)
+		log.Fatal("failed to open db:", err)
 	}
-
-	if err = DB.Ping(); err != nil {
-		log.Fatal("Cannot reach DB:", err)
+	if err := db.Ping(); err != nil {
+		log.Fatal("db ping failed:", err)
 	}
-
-	log.Println("Connected to PostgreSQL successfully!")
+	log.Println("Connected to Postgres")
+	return db
 }
